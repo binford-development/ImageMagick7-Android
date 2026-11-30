@@ -7,8 +7,6 @@ on:
         description: "Select target ABI for the build"
         required: false
         default: "arm64-v8a"
-        options:
-          - arm64-v8a
   pull_request:
 
 jobs:
@@ -144,6 +142,6 @@ jobs:
           script: |
             const fs = require('fs');
             if (fs.existsSync('errors-shared-${{ matrix.abi }}.txt')) {
-                console.log(fs.readFileSync('errors-${{ matrix.abi }}.txt', 'utf8').toString());
+                console.log(fs.readFileSync('errors-shared-${{ matrix.abi }}.txt', 'utf8').toString());
             }
             core.setFailed('Build failed'); 
